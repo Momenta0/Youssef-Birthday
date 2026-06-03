@@ -1,0 +1,849 @@
+/* ================================================================
+   style.css — Nathan's 4th Birthday Invitation
+   Theme   : Race Cars
+   Stack   : HTML + CSS + Vanilla JS (no frameworks)
+================================================================ */
+
+
+/* ────────────────────────────────────────────────────────────────
+   1. DESIGN TOKENS
+──────────────────────────────────────────────────────────────── */
+:root {
+  --red:        #E84024;
+  --red-dark:   #CC3010;
+  --yellow:     #F9C31A;
+  --orange:     #F07B20;
+  --blue:       #3E8BE5;
+  --black:      #1A1A1A;
+  --dark:       #0D0D0D;
+  --white:      #FFFFFF;
+  --off-white:  #FAFAFA;
+  --grey-bg:    #F2F2F2;
+  --text:       #2C2C2C;
+  --text-light: #666666;
+  --border:     #E0E0E0;
+
+  --font-script: 'Pacifico', cursive;
+  --font-display: 'Playfair Display', serif;
+  --font-sans:  'Montserrat', sans-serif;
+
+  --radius:     12px;
+  --shadow:     0 8px 40px rgba(0,0,0,0.12);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,0.18);
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   2. RESET & BASE
+──────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--grey-bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+
+/* ────────────────────────────────────────────────────────────────
+   3. HERO SECTION
+──────────────────────────────────────────────────────────────── */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* Dark checkered background */
+  background-color: #0d0d0d;
+  background-image:
+    linear-gradient(45deg, #1c1c1c 25%, transparent 25%),
+    linear-gradient(-45deg, #1c1c1c 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1c1c1c 75%),
+    linear-gradient(-45deg, transparent 75%, #1c1c1c 75%);
+  background-size: 50px 50px;
+  background-position: 0 0, 0 25px, 25px -25px, -25px 0;
+}
+
+/* ── Hero bunting ── */
+.hero-bunting {
+  width: 100%;
+  flex-shrink: 0;
+  animation: buntingDrop 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.1s both;
+}
+
+.bunting-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes buntingDrop {
+  from { transform: translateY(-120px); opacity: 0; }
+  to   { transform: translateY(0);      opacity: 1; }
+}
+
+/* ── Hero copy ── */
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  text-align: center;
+  animation: fadeUp 0.8s ease 0.6s both;
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.hero-beep-beep {
+  font-family: var(--font-script);
+  font-size: clamp(52px, 9vw, 96px);
+  color: var(--red);
+  text-shadow:
+    3px 3px 0 #000,
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000;
+  line-height: 1.1;
+}
+
+.hero-subtitle {
+  font-size: clamp(13px, 2vw, 17px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-top: 25px;
+  font-weight: 400;
+}
+
+/* ── Race track strip ── */
+.race-track-wrap {
+  width: 100%;
+  position: relative;
+  flex-shrink: 0;
+  margin-bottom: 60px;
+}
+
+.race-road {
+  width: 100%;
+  height: 24px;
+  background: #333;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.road-line {
+  width: 100%;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent      0,
+    transparent      30px,
+    rgba(255,255,255,0.8) 30px,
+    rgba(255,255,255,0.8) 60px
+  );
+  animation: dashScroll 0.6s linear infinite;
+}
+
+@keyframes dashScroll {
+  from { background-position: 0 0; }
+  to   { background-position: -60px 0; }
+}
+
+/* ── Animated car container — drives right→left forever ── */
+.hero-car-container {
+  position: relative;
+  width: min(560px, 90vw);
+  margin: -10px auto 0;
+  animation: driveContinuous 4s linear infinite;
+}
+
+@keyframes driveContinuous {
+  from { transform: translateX(120vw); }
+  to   { transform: translateX(-140vw); }
+}
+
+/* ── Car SVG sizing ── */
+.race-car-svg { width: 100%; height: auto; display: block; }
+
+/* ── Wheel spin (constant, matches car speed) ── */
+.car-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinWheel 0.9s linear infinite;
+}
+
+@keyframes spinWheel {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Speed lines always visible while driving ── */
+.speed-lines-svg { opacity: 1; }
+
+/* ── Scroll down button ── */
+.scroll-down-btn {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.7);
+  animation: arrowBounce 1.8s ease-in-out 3s infinite;
+  transition: border-color 0.2s, color 0.2s;
+}
+.scroll-down-btn:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+@keyframes arrowBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(6px); }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   4. INVITATION CARD SECTION
+──────────────────────────────────────────────────────────────── */
+#invitation {
+  padding: 60px 20px 80px;
+  display: flex;
+  justify-content: center;
+}
+
+.invitation-card {
+  background: var(--white);
+  border-radius: 4px;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Card bunting (sits at very top of card) ── */
+.card-bunting-wrap {
+  width: 100%;
+  display: block;
+  margin-top: -2px;
+}
+
+/* ── Card content ── */
+.card-content {
+  padding: 10px 40px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-beep-beep {
+  font-family: var(--font-script);
+  font-size: clamp(44px, 10vw, 72px);
+  color: var(--red);
+  line-height: 1.1;
+  margin-top: 8px;
+}
+
+.lets-celebrate {
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  font-weight: 600;
+  margin-top: 30px;
+}
+
+.child-name {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 12vw, 88px);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  margin-top: 4px;
+  /* Mixed size effect — first letter slightly larger handled via CSS */
+}
+
+.child-name::first-letter {
+  font-size: 1.15em;
+}
+
+.turning-text {
+  font-family: var(--font-script);
+  font-size: clamp(26px, 5vw, 36px);
+  color: var(--red);
+  margin-top: 2px;
+}
+
+/* ── Divider ── */
+.card-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 80%;
+  margin: 22px 0 20px;
+}
+
+.div-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.div-flag { font-size: 16px; }
+
+/* ── Event details ── */
+.event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.detail-line {
+  font-size: clamp(10px, 2vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.detail-reply {
+  font-size: clamp(11px, 2.2vw, 13px);
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-top: 6px;
+  font-weight: 300;
+}
+
+/* ── Car at bottom of card ── */
+.card-car-section {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 20px;
+  line-height: 0;
+}
+
+.card-car-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   5. RSVP SECTION
+──────────────────────────────────────────────────────────────── */
+#rsvp {
+  padding: 60px 20px 80px;
+  background: #fff;
+  background-image:
+    linear-gradient(45deg, #f7f7f7 25%, transparent 25%),
+    linear-gradient(-45deg, #f7f7f7 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f7f7f7 75%),
+    linear-gradient(-45deg, transparent 75%, #f7f7f7 75%);
+  background-size: 30px 30px;
+  background-position: 0 0, 0 15px, 15px -15px, -15px 0;
+}
+
+.rsvp-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.rsvp-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.rsvp-icon { font-size: 40px; margin-bottom: 12px; }
+
+.rsvp-title {
+  font-family: var(--font-script);
+  font-size: clamp(34px, 7vw, 48px);
+  color: var(--red);
+  line-height: 1.1;
+}
+
+.rsvp-subtitle {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+  margin-top: 20px;
+}
+
+/* ── Form card ── */
+.rsvp-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 32px 40px;
+}
+
+/* ── Field groups ── */
+.field-group { margin-bottom: 24px; }
+
+.field-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.opt {
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.field-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--off-white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(232,64,36,0.12);
+  background: #fff;
+}
+
+.field-input.error { border-color: var(--red); }
+
+.field-textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.field-error {
+  display: block;
+  font-size: 11px;
+  color: var(--red);
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* ── Attend toggle ── */
+.attend-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.attend-btn {
+  padding: 14px 10px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  background: var(--off-white);
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.attend-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: #fff6f5;
+}
+
+.attend-btn.active-yes {
+  border-color: var(--red);
+  background: var(--red);
+  color: white;
+}
+
+.attend-btn.active-no {
+  border-color: #555;
+  background: #555;
+  color: white;
+}
+
+/* ── Number stepper ── */
+.number-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 160px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--off-white);
+}
+
+.step-btn {
+  width: 44px;
+  height: 46px;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.step-btn:hover { background: rgba(232,64,36,0.08); color: var(--red); }
+
+.step-input {
+  width: 72px;
+  border: none;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: white;
+  text-align: center;
+  font-weight: 600;
+  font-size: 16px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  padding: 12px 0;
+}
+
+.step-input::-webkit-inner-spin-button,
+.step-input::-webkit-outer-spin-button { appearance: none; }
+.step-input:focus { box-shadow: none; border-color: var(--border); }
+
+/* ── Submit button ── */
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 17px 24px;
+  background: var(--red);
+  color: white;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(232,64,36,0.35);
+  margin-top: 8px;
+}
+
+.submit-btn:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232,64,36,0.4);
+}
+
+.submit-btn:active { transform: translateY(0); }
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.submit-car { font-size: 20px; }
+
+/* ── Success state ── */
+.rsvp-success {
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.success-flag  { font-size: 56px; margin-bottom: 16px; }
+
+.success-title {
+  font-family: var(--font-script);
+  font-size: 38px;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.success-text {
+  font-size: 15px;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 11px 28px;
+  border: 2px solid var(--red);
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--red);
+  color: white;
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   6. LOCATION SECTION
+──────────────────────────────────────────────────────────────── */
+#location {
+  padding: 0 20px 70px;
+  display: flex;
+  justify-content: center;
+  background: var(--grey-bg);
+}
+
+.location-wrap {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 560px;
+  padding: 40px 32px 36px;
+  text-align: center;
+}
+
+.location-icon { font-size: 36px; margin-bottom: 12px; }
+
+.location-venue {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.location-address {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+  margin-top: 5px;
+}
+
+.location-time {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  font-weight: 600;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.location-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.loc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  border: 2px solid transparent;
+  text-decoration: none;
+}
+
+.btn-maps {
+  background: var(--red);
+  color: white;
+  box-shadow: 0 4px 14px rgba(232,64,36,0.3);
+}
+.btn-maps:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(232,64,36,0.4);
+}
+
+.btn-cal {
+  background: var(--white);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-cal:hover {
+  border-color: var(--red);
+  color: var(--red);
+  transform: translateY(-2px);
+}
+
+.cal-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.14);
+  overflow: hidden;
+  min-width: 210px;
+  z-index: 100;
+  animation: menuPop 0.15s ease;
+}
+
+@keyframes menuPop {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cal-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+  transition: background 0.15s;
+  border-bottom: 1px solid var(--border);
+}
+.cal-option:last-child { border-bottom: none; }
+.cal-option:hover { background: #fafafa; color: var(--red); }
+
+.cal-arrow { margin-left: 2px; transition: transform 0.2s; }
+.btn-cal.open .cal-arrow { transform: rotate(180deg); }
+
+@media (max-width: 560px) {
+  .location-wrap { padding: 32px 20px 28px; }
+  .location-btns { flex-direction: column; align-items: stretch; }
+  .loc-btn       { justify-content: center; }
+  .cal-menu      { right: auto; left: 0; min-width: 100%; }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   7. FOOTER
+──────────────────────────────────────────────────────────────── */
+#footer {
+  background: var(--black);
+  padding: 28px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-checks {
+  flex: 1;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    white 0, white 8px,
+    var(--black) 8px, var(--black) 16px
+  );
+  opacity: 0.2;
+}
+
+.footer-content { text-align: center; flex-shrink: 0; }
+
+.footer-name {
+  font-family: var(--font-script);
+  font-size: 22px;
+  color: var(--yellow);
+}
+
+.footer-details {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-top: 4px;
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   7. SCROLL REVEAL
+──────────────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   8. UTILITY
+──────────────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+
+
+/* ────────────────────────────────────────────────────────────────
+   9. RESPONSIVE
+──────────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .card-content  { padding: 8px 24px 24px; }
+  .rsvp-card     { padding: 28px 20px 32px; }
+  .attend-toggle { grid-template-columns: 1fr; }
+  #footer        { flex-direction: column; gap: 8px; }
+  .footer-checks { width: 100%; height: 3px; flex: none; }
+}
+
+@media (max-width: 380px) {
+  .hero-beep-beep { font-size: 44px; }
+  .title-beep-beep { font-size: 40px; }
+  .child-name { font-size: 48px; }
+}

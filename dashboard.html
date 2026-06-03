@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — youssef's Birthday RSVPs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red:      #E84024;
+      --red-dk:   #CC3010;
+      --yellow:   #F9C31A;
+      --black:    #1A1A1A;
+      --bg:       #F4F4F4;
+      --white:    #FFFFFF;
+      --text:     #2C2C2C;
+      --text-lt:  #777777;
+      --border:   #E0E0E0;
+      --green:    #2E7D32;
+      --green-bg: #E8F5E9;
+      --grey:     #555555;
+      --grey-bg:  #EEEEEE;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0 0 60px;
+    }
+
+    /* ── Header ── */
+    .dash-header {
+      background: var(--black);
+      background-image:
+        linear-gradient(45deg, #1c1c1c 25%, transparent 25%),
+        linear-gradient(-45deg, #1c1c1c 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c1c1c 75%),
+        linear-gradient(-45deg, transparent 75%, #1c1c1c 75%);
+      background-size: 30px 30px;
+      background-position: 0 0, 0 15px, 15px -15px, -15px 0;
+      padding: 32px 24px 28px;
+      text-align: center;
+    }
+
+    .dash-flag { font-size: 36px; }
+
+    .dash-header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 32px;
+      color: var(--yellow);
+      margin: 8px 0 4px;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .dash-header p {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* Checkered stripe below header */
+    .checker-stripe {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        white 0, white 6px,
+        var(--black) 6px, var(--black) 12px
+      );
+    }
+
+    /* ── Main container ── */
+    .dash-main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    /* ── Stats grid ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 680px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    .stat-card.highlight { border-top: 3px solid var(--red); }
+    .stat-card.attending { border-top: 3px solid var(--green); }
+    .stat-card.declining { border-top: 3px solid var(--grey); }
+    .stat-card.guests    { border-top: 3px solid var(--yellow); }
+
+    .stat-val {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* ── Controls bar ── */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+      font-weight: 600;
+    }
+
+    .btn-export {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      background: var(--black);
+      color: white;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+
+    .btn-export:hover { background: var(--red); }
+
+    /* ── Table ── */
+    .table-wrap {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead {
+      background: var(--black);
+      color: white;
+    }
+
+    th {
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafafa; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .badge-yes  { background: var(--green-bg); color: var(--green); }
+    .badge-no   { background: var(--grey-bg);  color: var(--grey); }
+
+    .msg-cell {
+      max-width: 200px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-lt);
+      font-style: italic;
+    }
+
+    .time-cell {
+      font-size: 11px;
+      color: var(--text-lt);
+      white-space: nowrap;
+    }
+
+    /* ── Pagination ── */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .page-info {
+      font-size: 11px;
+      color: var(--text-lt);
+    }
+
+    .page-btn {
+      padding: 7px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--white);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* ── Empty / loading ── */
+    .state-msg {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-lt);
+      font-size: 14px;
+    }
+
+    /* ════════════════════════════════════════
+       MOBILE RESPONSIVE  (≤ 640px)
+    ════════════════════════════════════════ */
+    @media (max-width: 640px) {
+
+      /* Header */
+      .dash-header { padding: 24px 16px 20px; }
+      .dash-header h1 { font-size: 26px; }
+
+      /* Main padding */
+      .dash-main { padding: 20px 12px; }
+
+      /* Stats — 2 columns */
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .stat-val  { font-size: 28px; }
+
+      /* Controls bar — stack */
+      .controls-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .btn-export { width: 100%; justify-content: center; }
+
+      /* ── TABLE → CARDS ── */
+      /* Hide the header row */
+      .table-wrap thead { display: none; }
+
+      /* Remove table layout — stack rows vertically */
+      .table-wrap table,
+      .table-wrap tbody,
+      .table-wrap tr,
+      .table-wrap td { display: block;}
+
+      /* Each row becomes a card */
+      .table-wrap tbody tr {
+        background: var(--white);
+        border-radius: 30px;
+        margin: 10px 12px;
+        padding: 14px 16px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        border-left: 4px solid var(--red);
+        border-right: 4px solid var(--red);
+      }
+
+      /* Each cell: label on left, value on right */
+      .table-wrap tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+      }
+      .table-wrap tbody td:last-child { border-bottom: none; }
+
+      /* Hide the # cell on mobile — not useful */
+      .table-wrap tbody td.cell-num { display: none; }
+
+      /* Auto label from data-label attribute */
+      .table-wrap tbody td::before {
+        content: attr(data-label);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--text-lt);
+        flex-shrink: 0;
+        margin-right: 12px;
+      }
+
+      /* Message cell — full width, wrap text */
+      .table-wrap tbody td.msg-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        white-space: normal;
+        max-width: 100%;
+      }
+      .table-wrap tbody td.msg-cell::before { margin-right: 0; }
+
+      /* State message (loading / empty) */
+      .table-wrap table.empty-table { display: table; }
+      .table-wrap table.empty-table td { display: table-cell; }
+
+      /* Pagination */
+      .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 12px;
+      }
+      .page-info { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dash-header">
+  <div class="dash-flag">🏁</div>
+  <h1>youssef's Birthday</h1>
+  <p>RSVP Dashboard &bull; Live Responses</p>
+</div>
+<div class="checker-stripe"></div>
+
+<div class="dash-main">
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card highlight">
+      <div class="stat-val" id="stat-total">—</div>
+      <div class="stat-label">Total RSVPs</div>
+    </div>
+    <div class="stat-card attending">
+      <div class="stat-val" id="stat-attending">—</div>
+      <div class="stat-label">Attending</div>
+    </div>
+    <div class="stat-card declining">
+      <div class="stat-val" id="stat-declining">—</div>
+      <div class="stat-label">Declining</div>
+    </div>
+    <div class="stat-card guests">
+      <div class="stat-val" id="stat-guests">—</div>
+      <div class="stat-label">Total Guests</div>
+    </div>
+  </div>
+
+  <!-- Responses table -->
+  <div class="controls-bar">
+    <span class="section-title">All Responses</span>
+    <button class="btn-export" onclick="exportExcel()">⬇ Export to Excel</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Attending</th>
+          <th>Guests</th>
+          <th>Message</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="responses-body">
+        <tr><td colspan="6" class="state-msg">Loading responses…</td></tr>
+      </tbody>
+    </table>
+    <div class="pagination">
+      <span class="page-info" id="page-info"></span>
+      <button class="page-btn" id="btn-prev" onclick="changePage(-1)" disabled>← Prev</button>
+      <button class="page-btn" id="btn-next" onclick="changePage(1)"  disabled>Next →</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- SheetJS (Excel export) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey:            "AIzaSyDlLSsLTWMGJZMCktTuCmnT9W5PWobZVVA",
+    authDomain:        "digital-invitations-c63dc.firebaseapp.com",
+    projectId:         "digital-invitations-c63dc",
+    storageBucket:     "digital-invitations-c63dc.firebasestorage.app",
+    messagingSenderId: "823339122434",
+    appId:             "1:823339122434:web:4757dde339cd2b61c78c1b"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db       = firebase.firestore();
+  const EVENT_ID = 'youssef-birthday';
+  const PAGE_SZ  = 15;
+
+  let allDocs    = [];
+  let currentPage = 1;
+
+  /* ── Load stats (real-time) ── */
+  db.collection('events').doc(EVENT_ID)
+    .collection('stats').doc('summary')
+    .onSnapshot(snap => {
+      const d = snap.data() || {};
+      document.getElementById('stat-total').textContent     = d.total       ?? 0;
+      document.getElementById('stat-attending').textContent = d.attending   ?? 0;
+      document.getElementById('stat-declining').textContent = d.declining   ?? 0;
+      document.getElementById('stat-guests').textContent    = d.totalGuests ?? 0;
+    });
+
+  /* ── Load responses (real-time) ── */
+  db.collection('events').doc(EVENT_ID)
+    .collection('responses')
+    .orderBy('timestamp', 'desc')
+    .onSnapshot(snap => {
+      allDocs = snap.docs;
+      currentPage = 1;
+      renderPage();
+    });
+
+  /* ── Render current page ── */
+  function renderPage() {
+    const tbody   = document.getElementById('responses-body');
+    const total   = allDocs.length;
+    const pages   = Math.max(1, Math.ceil(total / PAGE_SZ));
+    const start   = (currentPage - 1) * PAGE_SZ;
+    const slice   = allDocs.slice(start, start + PAGE_SZ);
+
+    document.getElementById('page-info').textContent =
+      total ? `Page ${currentPage} of ${pages} (${total} total)` : '';
+    document.getElementById('btn-prev').disabled = currentPage <= 1;
+    document.getElementById('btn-next').disabled = currentPage >= pages;
+
+    if (!total) {
+      tbody.innerHTML = '<tr><td colspan="6" class="state-msg">No responses yet. Check back soon! 🏁</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = slice.map((doc, i) => {
+      const d    = doc.data();
+      const idx  = start + i + 1;
+      const ts   = d.timestamp?.toDate();
+      const time = ts
+        ? ts.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' +
+          ts.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+        : '—';
+
+      const badge = d.attending === 'yes'
+        ? '<span class="badge badge-yes">✓ Attending</span>'
+        : '<span class="badge badge-no">✗ Declining</span>';
+
+      const guests = d.attending === 'yes' ? (d.guests || 1) : '—';
+      const msg    = d.message
+        ? `<span title="${d.message.replace(/"/g, '&quot;')}">${escHtml(d.message)}</span>`
+        : '<span style="opacity:.35">—</span>';
+
+      return `
+        <tr>
+          <td class="cell-num" style="color:var(--text-lt);font-size:11px">${idx}</td>
+          <td data-label="Name"><strong>${escHtml(d.name || '')}</strong></td>
+          <td data-label="Attending">${badge}</td>
+          <td data-label="Guests" style="font-weight:600">${guests}</td>
+          <td data-label="Message" class="msg-cell">${msg}</td>
+          <td data-label="Time" class="time-cell">${time}</td>
+        </tr>`;
+    }).join('');
+  }
+
+  function changePage(delta) {
+    const pages = Math.ceil(allDocs.length / PAGE_SZ);
+    currentPage = Math.max(1, Math.min(pages, currentPage + delta));
+    renderPage();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Excel Export (SheetJS) ── */
+  function exportExcel() {
+    if (!allDocs.length) { alert('No responses to export yet.'); return; }
+
+    const rows = [['#', 'Name', 'Attending', 'Guests', 'Message', 'Timestamp']];
+    allDocs.forEach((doc, i) => {
+      const d  = doc.data();
+      const ts = d.timestamp?.toDate()?.toLocaleString('en-US') || '';
+      rows.push([
+        i + 1,
+        d.name      || '',
+        d.attending === 'yes' ? 'Attending' : 'Declining',
+        d.attending === 'yes' ? (d.guests || 1) : 0,
+        d.message   || '',
+        ts
+      ]);
+    });
+
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+
+    /* Column widths */
+    ws['!cols'] = [
+      { wch: 5  },
+      { wch: 24 },
+      { wch: 12 },
+      { wch: 8  },
+      { wch: 40 },
+      { wch: 22 }
+    ];
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'RSVPs');
+    XLSX.writeFile(wb, 'youssef-birthday-rsvps.xlsx');
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  window.changePage   = changePage;
+  window.exportExcel  = exportExcel;
+</script>
+</body>
+</html>

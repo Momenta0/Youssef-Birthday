@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>youssef's 4th Birthday Party!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     1. HERO SECTION
+══════════════════════════════════════════ -->
+<section id="hero">
+
+  <!-- Bunting flags at very top -->
+  <div class="hero-bunting" aria-hidden="true">
+    <svg class="bunting-svg" viewBox="0 0 1200 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="h-chk" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#1a1a1a"/>
+          <rect x="6" y="6" width="6" height="6" fill="#1a1a1a"/>
+          <rect x="6" y="0" width="6" height="6" fill="#eeeeee"/>
+          <rect x="0" y="6" width="6" height="6" fill="#eeeeee"/>
+        </pattern>
+      </defs>
+      <path d="M 0 20 Q 60 50 120 20 Q 180 50 240 20 Q 300 50 360 20 Q 420 50 480 20 Q 540 50 600 20 Q 660 50 720 20 Q 780 50 840 20 Q 900 50 960 20 Q 1020 50 1080 20 Q 1140 50 1200 20" stroke="#888" stroke-width="2" fill="none"/>
+      <polygon points="45,20 75,20 60,92"  fill="url(#h-chk)" stroke="#666" stroke-width="1"/>
+      <polygon points="165,50 195,50 180,118" fill="#F9C31A"/>
+      <polygon points="285,20 315,20 300,92"  fill="#3E8BE5"/>
+      <polygon points="405,50 435,50 420,118" fill="#E84024"/>
+      <polygon points="525,20 555,20 540,92"  fill="#F9C31A"/>
+      <polygon points="645,50 675,50 660,118" fill="url(#h-chk)" stroke="#666" stroke-width="1"/>
+      <polygon points="765,20 795,20 780,92"  fill="#3E8BE5"/>
+      <polygon points="885,50 915,50 900,118" fill="#E84024"/>
+      <polygon points="1005,20 1035,20 1020,92" fill="#F9C31A"/>
+      <polygon points="1125,50 1155,50 1140,118" fill="url(#h-chk)" stroke="#666" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- Hero copy -->
+  <div class="hero-content">
+    <h1 class="hero-beep-beep">Beep Beep!</h1>
+    <p class="hero-subtitle">Rev up — you're invited to a birthday bash!</p>
+  </div>
+
+  <!-- Race track + animated car -->
+  <div class="race-track-wrap">
+    <div class="race-road">
+      <div class="road-line"></div>
+    </div>
+    <div class="hero-car-container" id="hero-car">
+      <svg class="race-car-svg hero-car-svg" viewBox="0 0 580 265" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="292" cy="258" rx="255" ry="10" fill="rgba(0,0,0,0.18)"/>
+        <!-- FLAMES -->
+        <path d="M 18 156 Q 42 126 66 156 Q 90 126 114 156 Q 138 126 162 156 Q 186 126 210 156 Q 232 130 250 156 L 250 220 L 18 220 Z" fill="#F9C31A"/>
+        <path d="M 18 170 Q 48 140 78 170 Q 108 140 138 170 Q 168 140 196 170 Q 218 145 230 170 L 230 220 L 18 220 Z" fill="#F07B20"/>
+        <!-- LOWER BODY -->
+        <rect x="18" y="152" width="540" height="70" rx="14" fill="#E84024"/>
+        <!-- CABIN -->
+        <path d="M 96 152 L 124 72 L 442 72 L 468 152 Z" fill="#E84024"/>
+        <!-- ROOF CAP -->
+        <rect x="122" y="68" width="322" height="10" rx="5" fill="#CC3010"/>
+        <!-- FRONT WINDSHIELD -->
+        <path d="M 138 148 L 160 78 L 268 78 L 268 148 Z" fill="#1C1C1C"/>
+        <!-- CENTER POST -->
+        <rect x="264" y="75" width="10" height="76" fill="#E84024"/>
+        <!-- REAR WINDOW -->
+        <path d="M 278 148 L 278 78 L 425 78 L 449 148 Z" fill="#1C1C1C"/>
+        <!-- FRONT BUMPER -->
+        <path d="M 12 156 L 12 208 Q 12 224 32 224 L 88 224 L 88 156 Z" fill="#CC3010"/>
+        <!-- HEADLIGHT -->
+        <rect x="8" y="148" width="22" height="16" rx="4" fill="#FFFDE7"/>
+        <rect x="10" y="150" width="14" height="12" rx="3" fill="#FFFF8D"/>
+        <rect x="8" y="148" width="10" height="16" rx="3" fill="#FFF176"/>
+        <!-- REAR BUMPER -->
+        <path d="M 470 156 L 470 224 L 552 224 Q 572 224 574 206 L 574 156 Z" fill="#CC3010"/>
+        <!-- TAILLIGHT -->
+        <rect x="558" y="148" width="22" height="16" rx="4" fill="#FF1744"/>
+        <rect x="558" y="148" width="12" height="16" rx="3" fill="#FF6D00"/>
+        <!-- FRONT WHEEL -->
+        <g class="car-wheel wheel-front">
+          <circle cx="114" cy="220" r="42" fill="#111"/>
+          <circle cx="114" cy="220" r="31" fill="#2A2A2A"/>
+          <line x1="114" y1="183" x2="114" y2="257" stroke="#F9C31A" stroke-width="7" stroke-linecap="round"/>
+          <line x1="77"  y1="220" x2="151" y2="220" stroke="#F9C31A" stroke-width="7" stroke-linecap="round"/>
+          <line x1="88"  y1="194" x2="140" y2="246" stroke="#F9C31A" stroke-width="5" stroke-linecap="round"/>
+          <line x1="88"  y1="246" x2="140" y2="194" stroke="#F9C31A" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="114" cy="220" r="13" fill="#111"/>
+          <circle cx="114" cy="220" r="8"  fill="#F9C31A"/>
+          <circle cx="114" cy="220" r="4"  fill="#111"/>
+        </g>
+        <!-- REAR WHEEL -->
+        <g class="car-wheel wheel-rear">
+          <circle cx="445" cy="220" r="42" fill="#111"/>
+          <circle cx="445" cy="220" r="31" fill="#2A2A2A"/>
+          <line x1="445" y1="183" x2="445" y2="257" stroke="#F9C31A" stroke-width="7" stroke-linecap="round"/>
+          <line x1="408" y1="220" x2="482" y2="220" stroke="#F9C31A" stroke-width="7" stroke-linecap="round"/>
+          <line x1="419" y1="194" x2="471" y2="246" stroke="#F9C31A" stroke-width="5" stroke-linecap="round"/>
+          <line x1="419" y1="246" x2="471" y2="194" stroke="#F9C31A" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="445" cy="220" r="13" fill="#111"/>
+          <circle cx="445" cy="220" r="8"  fill="#F9C31A"/>
+          <circle cx="445" cy="220" r="4"  fill="#111"/>
+        </g>
+        <!-- SPEED LINES (behind rear / right side) -->
+        <g class="speed-lines-svg">
+          <line x1="528" y1="163" x2="576" y2="163" stroke="#9E9E9E" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="534" y1="178" x2="578" y2="178" stroke="#9E9E9E" stroke-width="4"   stroke-linecap="round"/>
+          <line x1="534" y1="148" x2="578" y2="148" stroke="#9E9E9E" stroke-width="4"   stroke-linecap="round"/>
+          <line x1="540" y1="193" x2="578" y2="193" stroke="#BDBDBD" stroke-width="3"   stroke-linecap="round"/>
+          <line x1="540" y1="133" x2="578" y2="133" stroke="#BDBDBD" stroke-width="3"   stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <a href="#invitation" class="scroll-down-btn" aria-label="Scroll to invitation">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </a>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     2. INVITATION CARD
+══════════════════════════════════════════ -->
+<section id="invitation">
+  <div class="invitation-card reveal">
+
+    <!-- Bunting at top of card -->
+    <div class="card-bunting-wrap" aria-hidden="true">
+      <svg class="bunting-svg" viewBox="0 0 800 115" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="c-chk" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="6" height="6" fill="#222"/>
+            <rect x="6" y="6" width="6" height="6" fill="#222"/>
+            <rect x="6" y="0" width="6" height="6" fill="#eeeeee"/>
+            <rect x="0" y="6" width="6" height="6" fill="#eeeeee"/>
+          </pattern>
+        </defs>
+        <path d="M 0 22 Q 80 48 160 22 Q 240 48 320 22 Q 400 48 480 22 Q 560 48 640 22 Q 720 48 800 22" stroke="#bbb" stroke-width="2" fill="none"/>
+        <polygon points="30,22 62,22 46,88"    fill="url(#c-chk)" stroke="#ccc" stroke-width="1"/>
+        <polygon points="110,48 142,48 126,110" fill="#F9C31A"/>
+        <polygon points="190,22 222,22 206,88"  fill="#3E8BE5"/>
+        <polygon points="270,45 302,45 286,108" fill="#E84024"/>
+        <polygon points="350,22 382,22 366,88"  fill="#F9C31A"/>
+        <polygon points="428,45 460,45 444,108" fill="url(#c-chk)" stroke="#ccc" stroke-width="1"/>
+        <polygon points="510,22 542,22 526,88"  fill="#3E8BE5"/>
+        <polygon points="590,45 622,45 606,108" fill="#F9C31A"/>
+        <polygon points="668,22 700,22 684,88"  fill="url(#c-chk)" stroke="#ccc" stroke-width="1"/>
+        <polygon points="746,45 778,45 762,108" fill="#E84024"/>
+      </svg>
+    </div>
+
+    <!-- Card body text -->
+    <div class="card-content">
+      <h2 class="title-beep-beep">Beep Beep!</h2>
+      <p class="lets-celebrate">LET'S CELEBRATE</p>
+      <h1 class="child-name">YOUSSEF</h1>
+      <p class="turning-text">is turning four</p>
+
+      <div class="card-divider" aria-hidden="true">
+        <span class="div-flag">🏁</span>
+        <span class="div-line"></span>
+        <span class="div-flag">🏁</span>
+      </div>
+
+      <div class="event-details">
+        <p class="detail-line">SATURDAY, JULY 25 AT 6:00 PM</p>
+        <p class="detail-line">Fairmont Nile City</p>
+        <p class="detail-line">Nile Corniche , Cairo</p>
+        <p class="detail-reply">please reply to the RSVP below</p>
+      </div>
+    </div>
+
+    <!-- Car at bottom of card -->
+    <div class="card-car-section" aria-hidden="true">
+      <svg class="race-car-svg card-car-svg" viewBox="0 0 580 265" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="292" cy="258" rx="255" ry="10" fill="rgba(0,0,0,0.09)"/>
+        <path d="M 18 156 Q 42 126 66 156 Q 90 126 114 156 Q 138 126 162 156 Q 186 126 210 156 Q 232 130 250 156 L 250 220 L 18 220 Z" fill="#F9C31A"/>
+        <path d="M 18 170 Q 48 140 78 170 Q 108 140 138 170 Q 168 140 196 170 Q 218 145 230 170 L 230 220 L 18 220 Z" fill="#F07B20"/>
+        <rect x="18" y="152" width="540" height="70" rx="14" fill="#E84024"/>
+        <path d="M 96 152 L 124 72 L 442 72 L 468 152 Z" fill="#E84024"/>
+        <rect x="122" y="68" width="322" height="10" rx="5" fill="#CC3010"/>
+        <path d="M 138 148 L 160 78 L 268 78 L 268 148 Z" fill="#1C1C1C"/>
+        <rect x="264" y="75" width="10" height="76" fill="#E84024"/>
+        <path d="M 278 148 L 278 78 L 425 78 L 449 148 Z" fill="#1C1C1C"/>
+        <path d="M 12 156 L 12 208 Q 12 224 32 224 L 88 224 L 88 156 Z" fill="#CC3010"/>
+        <rect x="8"   y="148" width="22" height="16" rx="4" fill="#FFFDE7"/>
+        <rect x="10"  y="150" width="14" height="12" rx="3" fill="#FFFF8D"/>
+        <rect x="8"   y="148" width="10" height="16" rx="3" fill="#FFF176"/>
+        <path d="M 470 156 L 470 224 L 552 224 Q 572 224 574 206 L 574 156 Z" fill="#CC3010"/>
+        <rect x="558" y="148" width="22" height="16" rx="4" fill="#FF1744"/>
+        <rect x="558" y="148" width="12" height="16" rx="3" fill="#FF6D00"/>
+        <!-- Front wheel (card — static) -->
+        <circle cx="114" cy="220" r="42" fill="#111"/>
+        <circle cx="114" cy="220" r="31" fill="#2A2A2A"/>
+        <line x1="114" y1="183" x2="114" y2="257" stroke="#F9C31A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="77"  y1="220" x2="151" y2="220" stroke="#F9C31A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="88"  y1="194" x2="140" y2="246" stroke="#F9C31A" stroke-width="5" stroke-linecap="round"/>
+        <line x1="88"  y1="246" x2="140" y2="194" stroke="#F9C31A" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="114" cy="220" r="13" fill="#111"/>
+        <circle cx="114" cy="220" r="8"  fill="#F9C31A"/>
+        <circle cx="114" cy="220" r="4"  fill="#111"/>
+        <!-- Rear wheel (card — static) -->
+        <circle cx="445" cy="220" r="42" fill="#111"/>
+        <circle cx="445" cy="220" r="31" fill="#2A2A2A"/>
+        <line x1="445" y1="183" x2="445" y2="257" stroke="#F9C31A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="408" y1="220" x2="482" y2="220" stroke="#F9C31A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="419" y1="194" x2="471" y2="246" stroke="#F9C31A" stroke-width="5" stroke-linecap="round"/>
+        <line x1="419" y1="246" x2="471" y2="194" stroke="#F9C31A" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="445" cy="220" r="13" fill="#111"/>
+        <circle cx="445" cy="220" r="8"  fill="#F9C31A"/>
+        <circle cx="445" cy="220" r="4"  fill="#111"/>
+        <!-- Speed lines (lighter on white card) -->
+        <line x1="528" y1="163" x2="576" y2="163" stroke="#CECECE" stroke-width="4"   stroke-linecap="round"/>
+        <line x1="534" y1="178" x2="578" y2="178" stroke="#CECECE" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="534" y1="148" x2="578" y2="148" stroke="#CECECE" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="540" y1="193" x2="578" y2="193" stroke="#E0E0E0" stroke-width="3"   stroke-linecap="round"/>
+        <line x1="540" y1="133" x2="578" y2="133" stroke="#E0E0E0" stroke-width="3"   stroke-linecap="round"/>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     3. LOCATION SECTION
+══════════════════════════════════════════ -->
+<section id="location">
+  <div class="location-wrap reveal">
+
+    <div class="location-icon" aria-hidden="true">📍</div>
+    <h3 class="location-venue">Fairmont Nile City Hotel</h3>
+    <p class="location-address">Nile Corniche , Cairo</p>
+    <p class="location-time">Saturday, July 25 &bull; 1:00 PM</p>
+
+    <div class="location-btns">
+      <a class="loc-btn btn-maps"
+         href="https://www.google.com/maps/place/Fairmont+Nile+City+Hotel/@30.0717901,31.225161,17z/data=!4m9!3m8!1s0x145840fa057818c7:0x3f7e03a153cbeafc!5m2!4m1!1i2!8m2!3d30.0717901!4d31.2277359!16s%2Fm%2F012hf52r?entry=ttu&g_ep=EgoyMDI2MDUzMS4wIKXMDSoASAFQAw%3D%3D"
+         target="_blank" rel="noopener noreferrer">
+         
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Open in Maps</span>
+      </a>
+
+      <button class="loc-btn btn-cal" onclick="showCalMenu(event)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8"  y1="2" x2="8"  y2="6"/>
+          <line x1="3"  y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>Add to Calendar</span>
+        <svg class="cal-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+
+      <!-- Calendar dropdown -->
+      <div class="cal-menu hidden" id="cal-menu">
+        <button class="cal-option" onclick="openGoogleCal()">
+          <img src="https://www.google.com/favicon.ico" width="16" height="16" alt=""> Google Calendar
+        </button>
+        <button class="cal-option" onclick="downloadICS()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Apple / Outlook (.ics)
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     4. RSVP SECTION
+══════════════════════════════════════════ -->
+<section id="rsvp">
+  <div class="rsvp-wrap">
+
+    <div class="rsvp-header reveal">
+      <div class="rsvp-icon" aria-hidden="true">🏁</div>
+      <h2 class="rsvp-title">Ready to Race?</h2>
+      <p class="rsvp-subtitle">Let us know if you'll be at the starting line!</p>
+    </div>
+
+    <!-- Form (hidden after submit) -->
+    <div id="rsvp-form-content" class="reveal">
+      <div class="rsvp-card">
+
+        <div class="field-group">
+          <label class="field-label" for="rsvp-name">YOUR NAME</label>
+          <input type="text" id="rsvp-name" class="field-input" placeholder="Enter your full name" autocomplete="name">
+          <span class="field-error hidden" id="name-error">Please enter your name</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">WILL YOU ATTEND?</label>
+          <div class="attend-toggle">
+            <button type="button" class="attend-btn" id="btn-yes" data-val="yes">
+              🏁&nbsp; Yes, I'll be there!
+            </button>
+            <button type="button" class="attend-btn" id="btn-no" data-val="no">
+              😢&nbsp; Can't make it
+            </button>
+          </div>
+          <span class="field-error hidden" id="attend-error">Please make a selection</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="rsvp-guests">NUMBER OF GUESTS <span class="opt">(including you)</span></label>
+          <div class="number-stepper">
+            <button type="button" class="step-btn" onclick="adjustGuests(-1)">−</button>
+            <input type="number" id="rsvp-guests" class="field-input step-input" value="1" min="1" max="10" readonly>
+            <button type="button" class="step-btn" onclick="adjustGuests(1)">+</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="rsvp-msg">MESSAGE FOR youssef <span class="opt">(optional)</span></label>
+          <textarea id="rsvp-msg" class="field-input field-textarea" rows="3" placeholder="Happy birthday champ! Vroom vroom! 🏎️"></textarea>
+        </div>
+
+        <button type="button" class="submit-btn" id="submit-btn" onclick="submitRSVP()">
+          <span class="submit-label">SEND MY RSVP</span>
+          <span class="submit-car" aria-hidden="true">🏎️</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Success state -->
+    <div id="rsvp-success" class="rsvp-success hidden">
+      <div class="success-flag" aria-hidden="true">🏁</div>
+      <h3 class="success-title">You're on the grid!</h3>
+      <p class="success-text">We've received your RSVP.<br>See you at the race, champion!</p>
+      <a href="#invitation" class="back-btn">Back to the invitation</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     4. FOOTER
+══════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-checks" aria-hidden="true"></div>
+  <div class="footer-content">
+    <p class="footer-name">youssef's 4th Birthday</p>
+    <p class="footer-details">Saturday, July 25 &bull; Fairmont Nile City &bull; Cairo</p>
+  </div>
+  <div class="footer-checks" aria-hidden="true"></div>
+</footer>
+
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+<script src="script-ui.js"></script>
+</body>
+</html>
